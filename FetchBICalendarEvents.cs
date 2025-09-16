@@ -19,12 +19,10 @@ public static class FetchBICalendarEvents
 
     public static async Task<string> FetchAsync(BICalendarEventsOptions options, CancellationToken ct = default)
     {
-        // headers
         client.DefaultRequestHeaders.Accept.Clear();
         client.DefaultRequestHeaders.Accept.Add(
             new MediaTypeWithQualityHeaderValue("application/json"));
 
-        // Build query parameters (only include non-null/non-empty)
         var query = new Dictionary<string, string?>();
         if (options.Take > 0) query["take"] = options.Take.ToString();
         if (!string.IsNullOrWhiteSpace(options.Language)) query["language"] = options.Language;
@@ -38,7 +36,6 @@ public static class FetchBICalendarEvents
         return await resp.Content.ReadAsStringAsync(ct);
     }
 
-    // Optional: local console demo runner
     public static async Task RunAsync(BICalendarEventsOptions options, CancellationToken ct = default)
     {
         try
